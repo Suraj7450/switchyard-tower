@@ -123,8 +123,10 @@ byId("job").addEventListener("submit", async (event) => {
     if (response.status === 401 || response.status === 403) throw new Error("Reconnect Pollinations and check agent access.");
     if (!response.ok) throw new Error(`The agent returned HTTP ${response.status}. Try again shortly.`);
     const data = await response.json();
-    const report = data.choices?.[0]?.message?.content;
-    if (typeof report !== "string" || !report.trim()) throw new Error("The agent returned an empty report.");
+    const content = data.choices?.[0]?.message?.content;
+    if (typeof content !== "string") throw new Error("The agent returned an empty report.");
+    const report = content.replace(/<details\s+type="tool_calls"[^>]*>[\s\S]*?<\/details>/gi, "").trim();
+    if (!report) throw new Error("The agent did not return a final report. Try again.");
     if (report.includes("https://enter.pollinations.ai/grant?") && /API key.*isn.t allowed/i.test(report)) {
       throw new Error("The agent needs permission to use its underlying model. Disconnect, then reconnect and keep the requested models selected.");
     }

@@ -8,6 +8,8 @@ The building has a floor directory, elevator controls, a separate draft and resu
 
 ## Pollinations integration
 
-- **Sign-in:** [auth.js](auth.js) uses Pollinations Pay authorization-code flow with PKCE. Connect sends visitors to `https://enter.pollinations.ai/authorize`. The callback validates `state` and exchanges the code at `https://enter.pollinations.ai/api/oauth/token`. The scoped token stays in session storage.
-- **Agent request:** [app.js](app.js) posts the visitor’s brief to `https://gen.pollinations.ai/v1/chat/completions` with their scoped bearer token and displays the returned report for human review.
-- **Default agents:** Signal Desk and Plainspoken Studio use [`community/pollinations-ai/floret`](https://gen.pollinations.ai/v1/models/community/pollinations-ai/floret). API Workshop uses [`community/pollinations-ai/polli`](https://gen.pollinations.ai/v1/models/community/pollinations-ai/polli). Both model endpoints return `paid_only: false`. Jobs use the visitor’s authorized balance.
+- [Sign-in implementation](auth.js) uses Pollinations Pay with OAuth authorization code and PKCE. The visitor approves model access and a spending limit, and the app keeps the scoped token in session storage.
+- [Agent request implementation](app.js) posts the brief to `https://gen.pollinations.ai/v1/chat/completions`. Each request uses the visitor’s scoped token. Owner review shows the final report and its citations.
+- [Floret model record](https://gen.pollinations.ai/v1/models/community/pollinations-ai/floret) covers Signal Desk and Plainspoken Studio. [Polli model record](https://gen.pollinations.ai/v1/models/community/pollinations-ai/polli) covers API Workshop. Both agent records list `paid_only: false`.
+
+To reproduce the live check, open [Switchyard Tower](https://suraj7450.github.io/switchyard-tower/), connect Pollinations, and run “List three things a repair café should track in its first month” on Signal Desk. The December 12 live run returned a cited brief on repair outcomes, attendance, and visitor feedback. Running the job can use your balance.
