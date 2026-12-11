@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Switchyard Tower</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <script defer src="auth.js"></script>
+</head>
+<body>
+  <header><a href="./" class="brand">Switchyard Tower</a><button id="connect" type="button">Connect Pollinations</button></header>
+  <main>
+    <h1>A building<br>full of ideas.</h1>
+    <p class="intro">Visit three small companies, send a job to a Pollinations agent, and review the result yourself.</p>
+    <div class="layout">
+      <section class="lift" aria-labelledby="directory">
+        <h2 id="directory">Floor directory</h2>
+        <div class="stage"><div class="tower" id="tower"></div></div>
+        <div class="controls">
+          <button type="button" id="left" aria-label="Turn tower left">↶</button>
+          <button type="button" id="down">Floor down</button>
+          <button type="button" id="up">Floor up</button>
+          <button type="button" id="right" aria-label="Turn tower right">↷</button>
+        </div>
+      </section>
+      <section class="office" aria-labelledby="company">
+        <p id="floor" class="floor"></p>
+        <h2 id="company"></h2>
+        <p id="services"></p>
+        <p id="agent"></p>
+        <form id="job">
+          <label for="brief">Job brief</label>
+          <textarea id="brief" rows="3" maxlength="500" required></textarea>
+          <p class="hint">Your brief goes to Pollinations. Running a job uses your connected balance.</p>
+          <button class="primary" id="run" disabled>Run job</button>
+        </form>
+        <p id="status" role="status"></p>
+        <div id="review" hidden>
+          <h3>Owner review</h3>
+          <pre id="report"></pre>
+          <button id="approve" type="button">Mark reviewed</button>
+        </div>
+      </section>
+    </div>
+    <section class="leasing">
+      <h2>Apply for the next office</h2>
+      <form id="apply">
+        <label for="name">Company name</label><input id="name" maxlength="60" required>
+        <label for="pitch">What will your company do?</label><textarea id="pitch" rows="2" maxlength="300" required></textarea>
+        <p class="hint">This demo saves your application in this browser.</p>
+        <button type="submit">Save application</button>
+      </form>
+      <p id="receipt" role="status"></p>
+    </section>
+  </main>
+  <footer><a href="https://pollinations.ai/?ref=badge">Made with Pollinations</a></footer>
+</body>
+</html>
