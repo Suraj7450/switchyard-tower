@@ -125,6 +125,9 @@ byId("job").addEventListener("submit", async (event) => {
     const data = await response.json();
     const report = data.choices?.[0]?.message?.content;
     if (typeof report !== "string" || !report.trim()) throw new Error("The agent returned an empty report.");
+    if (report.includes("https://enter.pollinations.ai/grant?") && /API key.*isn.t allowed/i.test(report)) {
+      throw new Error("The agent needs permission to use its underlying model. Disconnect, then reconnect and keep the requested models selected.");
+    }
     if (controller.signal.aborted) return;
     reports.set(index, { text: report, reviewed: false });
     if (selected === index) showReport();

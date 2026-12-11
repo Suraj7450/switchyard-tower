@@ -25,7 +25,7 @@ connect.addEventListener("click", async () => {
       code_challenge_method: "S256",
       budget: "1",
       expiry: "1",
-      models: "community/pollinations-ai/floret,community/pollinations-ai/polli",
+      models: "community/pollinations-ai/floret,community/pollinations-ai/polli,z-ai/glm-5.3-flash,openai/gpt-6.2-sol",
     });
     location.assign(url);
   } catch {
